@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101b19">
+    <meta name="description" content="A very short adventure. Click the wizard. See what happens.">
+    <title>Wizurd — A very short adventure</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./style.css">
+    <script src="./game.js" defer></script>
+  </head>
+  <body>
+    <main class="game">
+      <header class="masthead">
+        <span class="studio">MORT1 PRODUCTIONS</span>
+        <h1>WIZURD<span aria-hidden="true">✦</span></h1>
+        <p>A very short adventure.</p>
+      </header>
+
+      <section class="encounter" aria-label="Wizard encounter">
+        <div class="encounter-bar">
+          <div class="identity"><span class="sigil" aria-hidden="true">✧</span><span>The wizard</span></div>
+          <div class="vitality"><span id="health-value">1 / 1 HP</span><span class="health-track" aria-hidden="true"><span id="health-fill"></span></span></div>
+        </div>
+
+        <div class="scene-frame">
+          <div class="scene" id="scene">
+            <canvas id="world" width="320" height="220" role="img" aria-label="A pixel-art wizard standing in a moonlit forest clearing"></canvas>
+            <button id="wizard" class="wizard-target" type="button" aria-label="Defeat the wizard" disabled></button>
+            <span class="spell-word" id="spell-word" aria-hidden="true">POOF!</span>
+            <span class="scene-caption" id="scene-caption">THE LAST SPELL</span>
+          </div>
+        </div>
+
+        <div class="encounter-foot">
+          <span class="status" id="status"><span class="status-dot" aria-hidden="true"></span><span id="status-label">ALIVE</span></span>
+          <span class="encounter-id">ENCOUNTER 001</span>
+        </div>
+      </section>
+
+      <div class="instructions" aria-live="polite" aria-atomic="true">
+        <h2 id="message">Click the wizard.</h2>
+        <p id="hint">One click. One very unfortunate wizard.</p>
+      </div>
+
+      <button id="restart" class="restart" type="button" disabled><span aria-hidden="true">↻</span> Resurrect wizard</button>
+      <footer>ONE WIZARD. ONE HIT POINT. NO PRESSURE.</footer>
+      <noscript><p class="error">Please enable JavaScript to play.</p></noscript>
+    </main>
+  </body>
+</html>
