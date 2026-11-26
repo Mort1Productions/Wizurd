@@ -11,6 +11,22 @@
   const hint = document.querySelector("#hint");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const images = {};
+  const chickenPixels = [
+    ".........rr.....",
+    "........rrrr....",
+    "........wwww....",
+    "..w....wwwkwy...",
+    "..ww..wwwwwwyy..",
+    "...wwwwwwwwwr...",
+    "...wwwwwgwww....",
+    "..wwwwwggwww....",
+    "..wwwwgggwww....",
+    "...wwwwwwww.....",
+    "....wwwwww......",
+    ".....y..y.......",
+    "....yy..yy......"
+  ];
+  const chickenColors = { w: "#f5eed5", g: "#c5c7ac", y: "#efb44d", r: "#c6604d", k: "#263530" };
   let width = 320;
   const height = 220;
   const groundY = 153;
@@ -50,6 +66,21 @@
     }
   }
 
+  function drawChicken(cx) {
+    const x = cx - 80;
+    const y = groundY - 21;
+    ctx.fillStyle = "#08181180";
+    ctx.fillRect(x + 4, y + 24, 22, 5);
+    chickenPixels.forEach((row, py) => {
+      for (let px = 0; px < row.length; px++) {
+        const color = chickenColors[row[px]];
+        if (!color) continue;
+        ctx.fillStyle = color;
+        ctx.fillRect(x + px * 2, y + py * 2, 2, 2);
+      }
+    });
+  }
+
   function draw(now) {
     if (!ready) return;
     const elapsed = now - startTime;
@@ -67,6 +98,7 @@
     pixelRing(cx, groundY + 1, 44, 15, dead ? "#59624950" : "#a7bb7440", 16);
     ctx.fillStyle = "#08181180";
     ctx.fillRect(cx - 17, groundY - 2, 34, 6);
+    drawChicken(cx);
 
     const age = dead ? now - deathTime : 0;
     const fall = dead ? (reducedMotion ? 1 : Math.min(1, age / 330)) : 0;
@@ -136,7 +168,7 @@
     document.querySelector("#scene-caption").textContent = "A TRULY SHORT ADVENTURE";
     status.classList.add("is-dead");
     scene.classList.add("is-dead");
-    canvas.setAttribute("aria-label", "The defeated wizard lies in the forest clearing");
+    canvas.setAttribute("aria-label", "The defeated wizard lies in the forest clearing, with a small chicken beside him");
     message.textContent = "The wizard is dead.";
     hint.textContent = "Well. That was quick.";
     hitSound.currentTime = 0;
@@ -159,7 +191,7 @@
     document.querySelector("#scene-caption").textContent = "THE LAST SPELL";
     status.classList.remove("is-dead");
     scene.classList.remove("is-dead");
-    canvas.setAttribute("aria-label", "A pixel-art wizard standing in a moonlit forest clearing");
+    canvas.setAttribute("aria-label", "A pixel-art wizard and a small chicken standing in a moonlit forest clearing");
     message.textContent = "Click the wizard.";
     hint.textContent = "One click. One very unfortunate wizard.";
     target.focus({ preventScroll: true });
