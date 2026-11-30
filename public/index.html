@@ -8,7 +8,7 @@
     <title>Wizurd — A very short adventure</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="./style.css">
-    <script src="./game.js" defer></script>
+    <script src="./game.js" type="module"></script>
   </head>
   <body>
     <main class="game">
@@ -20,7 +20,7 @@
 
       <section class="encounter" aria-label="Wizard encounter">
         <div class="encounter-bar">
-          <div class="identity"><span class="sigil" aria-hidden="true">✧</span><span>The wizard</span></div>
+          <div class="identity"><span class="sigil" aria-hidden="true">✧</span><span id="wizard-name">The wizard</span></div>
           <div class="vitality"><span id="health-value">1 / 1 HP</span><span class="health-track" aria-hidden="true"><span id="health-fill"></span></span></div>
         </div>
 
