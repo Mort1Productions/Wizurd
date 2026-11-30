@@ -57,3 +57,81 @@ footer { margin-top: 27px; color: #718778; font-size: 8px; line-height: 1.7; let
 @keyframes poof { 0% { opacity: 0; transform: translateY(7px) scale(.8); } 16%, 55% { opacity: 1; transform: translateY(0) scale(1); } 100% { opacity: 0; transform: translateY(-12px); } }
 @media (max-width: 480px) { .game { padding: 33px 12px 21px; } .encounter-bar, .encounter-foot { padding-left: 12px; padding-right: 12px; } .vitality { gap: 7px; } .health-track { width: 38px; } .scene-frame { padding: 0 4px; } .masthead p { margin-bottom: 22px; } .instructions { min-height: 87px; } footer { max-width: 270px; margin-left: auto; margin-right: auto; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* Practice arena. The original click test keeps its existing styles above. */
+a { color: #c9bc90; text-underline-offset: 4px; }
+a:hover { color: #f2dfac; }
+button:focus-visible, select:focus-visible { outline: 2px solid #eedc9f; outline-offset: 4px; }
+.arena-game { padding-top: 25px; }
+.arena-encounter { max-width: 674px; }
+.arena-game .masthead h1 { font-size: clamp(42px, 9vw, 59px); }
+.arena-game .masthead p { margin: 10px 0 13px; }
+.playtest-label { display: inline-flex; gap: 12px; align-items: center; font-size: 9px; color: #c9bb92; letter-spacing: 2px; margin-bottom: 21px; }
+.playtest-label > span { color: #789182; font-size: 9px; letter-spacing: 0; border: 1px solid #3b4f41; padding: 3px 5px; }
+.arena-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 15px; font-size: 9px; letter-spacing: 1px; }
+.arena-indicator { color: #b8bea2; }
+.arena-indicator > span { color: #d7bd81; margin-right: 6px; }
+#arena-status { color: #c5d99f; font-size: 9px; font-weight: bold; }
+#arena-status[data-result="defeat"] { color: #d59d8d; }
+.arena-frame { padding: 0 8px; }
+.arena-stage { position: relative; margin: auto; border: 1px solid #526044; background: #213f31; box-sizing: content-box; overflow: hidden; }
+.arena-ground-label { position: absolute; bottom: 11px; left: 0; right: 0; font-size: 8px; letter-spacing: 2px; color: #c7d6b5a1; pointer-events: none; }
+.arena-roster { display: grid; grid-template-columns: minmax(0, 1fr) 36px minmax(0, 1fr); gap: 8px; align-items: center; padding: 14px 15px 10px; text-align: left; }
+.fighter-card > div { display: flex; align-items: baseline; justify-content: space-between; gap: 5px; margin-bottom: 7px; }
+.fighter-card strong { color: #e4dcc4; font-size: 11px; }
+.fighter-card span { font-size: 9px; color: #adbda6; white-space: nowrap; }
+.fighter-card meter { display: block; width: 100%; height: 5px; border: none; background: #2c3c2e; border-radius: 0; appearance: none; -webkit-appearance: none; }
+.fighter-card meter::-webkit-meter-bar { border: none; background: #2c3c2e; border-radius: 0; height: 5px; }
+.fighter-card meter::-webkit-meter-optimum-value { background: #a4bd7a; border-radius: 0; }
+.fighter-card meter::-moz-meter-bar { background: #a4bd7a; }
+.enemy-card meter::-webkit-meter-optimum-value { background: #b58f7c; }
+.enemy-card meter::-moz-meter-bar { background: #b58f7c; }
+.versus { color: #768c7a; font-size: 9px; text-align: center; }
+.companion { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #304335; margin: 0 15px; padding: 9px 0; color: #9caf99; font-size: 9px; }
+.companion > span:first-child > span:first-child { color: #dac486; margin-right: 3px; }
+.arena-instructions { min-height: 78px; padding: 0 3px; }
+.arena-instructions h2 { margin: 21px 0 7px; color: #eee2c7; font-size: 17px; }
+.arena-instructions p { margin: 0; color: #9eaf9e; font-size: 11px; line-height: 1.6; }
+.arena-actions { max-width: 430px; display: flex; gap: 12px; margin: 0 auto; align-items: stretch; }
+.opponent-select { display: grid; gap: 5px; text-align: left; min-width: 128px; }
+.opponent-select > span { color: #91a58f; font-size: 8px; letter-spacing: 1px; }
+.opponent-select select { font: inherit; font-size: 11px; border: 1px solid #475a45; background: #162720; color: #d1dcc1; padding: 5px 20px 5px 8px; min-height: 33px; border-radius: 0; }
+.opponent-select select:disabled { opacity: .55; }
+.fight-button { flex: 1; align-self: stretch; margin-top: 13px; background: #38472d; border-color: #b39a62; color: #f2dfb2; font-size: 12px; min-width: 0; padding: 9px 13px; }
+.arena-tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: center; margin: 14px 0 22px; }
+.arena-tools button { border: 1px solid #42583e; color: #a7bc9d; background: #15251e; padding: 7px 10px; font-size: 10px; min-height: 35px; cursor: pointer; }
+.arena-tools button:hover:not(:disabled) { border-color: #a5b18a; color: #e1e8cb; }
+.arena-tools button:disabled { opacity: .32; cursor: default; }
+.arena-notebook { max-width: 658px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; border-top: 1px solid #354c3a; padding: 16px 1px 0; text-align: left; }
+.battle-journal h2 { font-size: 8px; letter-spacing: 2px; color: #899b84; margin: 0 0 9px; font-weight: normal; }
+.battle-journal ol { padding: 0; margin: 0; list-style: none; min-height: 48px; }
+.battle-journal li { color: #b0bda5; font-size: 9px; line-height: 1.9; }
+.battle-journal li:not(:first-child) { color: #7e947e; }
+.hat-toggle { display: flex; align-items: center; align-self: start; gap: 8px; border: 1px solid #3c513d; background: #17281e; color: #c5d2ae; text-align: left; font-size: 10px; padding: 7px 10px; cursor: pointer; min-height: 56px; }
+.hat-toggle:hover, .hat-toggle[aria-pressed="true"] { border-color: #b69c67; background: #263622; }
+.hat-icon { display: block; width: 46px; height: 34px; overflow: hidden; position: relative; flex-shrink: 0; }
+.hat-icon img { width: 64px; height: 64px; position: absolute; top: -32px; left: -9px; image-rendering: pixelated; }
+.wardrobe-label { display: block; font-size: 7px; letter-spacing: 1px; color: #8a9e83; margin-bottom: 6px; }
+.arena-footer { margin-top: 22px; font-size: 8px; }
+.arena-footer a { display: inline-block; margin-top: 12px; font-size: 10px; letter-spacing: 0; }
+[hidden] { display: none !important; }
+@media (max-width: 480px) {
+  .arena-game { padding-top: 23px; }
+  .arena-heading { padding: 10px 11px; font-size: 8px; letter-spacing: .5px; }
+  .arena-frame { padding: 0 4px; }
+  .arena-roster { grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1fr); padding: 12px 11px 10px; gap: 5px; }
+  .fighter-card > div { display: block; }
+  .fighter-card strong { display: block; font-size: 10px; margin-bottom: 4px; }
+  .fighter-card span { font-size: 9px; }
+  .companion { margin: 0 11px; }
+  .arena-instructions { min-height: 92px; }
+  .arena-instructions h2 { font-size: 15px; line-height: 1.5; }
+  .arena-instructions p { font-size: 10px; }
+  .arena-actions { gap: 8px; }
+  .opponent-select { min-width: 118px; }
+  .arena-tools { gap: 6px; margin-bottom: 19px; }
+  .arena-tools button { font-size: 9px; padding: 7px 8px; }
+  .arena-notebook { grid-template-columns: 1fr; gap: 12px; }
+  .battle-journal li { font-size: 9px; }
+  .hat-toggle { justify-self: center; }
+}

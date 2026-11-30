@@ -5,9 +5,10 @@
 Wizurd is a dependency-free static browser game in Mort1Productions/Wizurd.
 Cloudflare publishes the `public/` directory from production branch `main`.
 
-Preserve the current experience unless the user requests a gameplay change:
-one wizard with 1 HP, click/tap/keyboard defeat, a chicken beside him, resurrection,
-accessible focus handling, original pixel artwork, and reduced-motion support.
+The home page is a browser-local practice arena: a wizard and chicken fight an
+orc or bat, with pause, replay, skip, speed, sound, and cosmetic hat controls.
+Preserve the original 1 HP click test at `public/click-test.html`, including
+resurrection, keyboard focus, pixel artwork, and reduced-motion support.
 The online daily-battle concept in `docs/GAME_DESIGN.md` is a proposal; it is not
 implemented or an instruction to build every feature.
 
@@ -16,6 +17,10 @@ implemented or an instruction to build every feature.
 | Responsibility | File |
 | --- | --- |
 | Character definitions, stats, sprites, hitboxes, character animations | `public/js/characters.js` |
+| Generic sprite cells, frames, and image loading | `public/js/sprites.js` |
+| Local practice simulation and replay sampling | `public/js/training.js` |
+| Arena world drawing / DOM and controls | `public/js/arena-renderer.js` / `public/js/arena-ui.js` |
+| Arena input and playback timing | `public/arena.js` |
 | Encounter state and defeat/resurrection rules | `public/js/combat.js` |
 | Browser-local feature defaults and scene dimensions | `public/js/config.js` |
 | World, backgrounds, visual effects, image loading | `public/js/renderer.js` |
@@ -47,7 +52,8 @@ implemented or an instruction to build every feature.
 - Future online features should have separate owners for characters, equipment,
   loot, battles, progression, matchmaking, authentication, and persistence.
   Add a module when the feature needs one; do not create empty placeholder systems.
-- Future authoritative battle, upgrade, reward, and equipment changes must execute
+- Practice battles are explicitly local, with no saved progression or rewards.
+  Future authoritative battle, upgrade, reward, and equipment changes must execute
   on the server. Browser animations present saved results; clients cannot award loot.
 
 Focused source edits do not imply partial deployment: Cloudflare publishes a
@@ -77,8 +83,9 @@ coherent game version, including its required unchanged files.
 
 1. Check working-tree changes and the current remote head. Preserve others' work.
 2. Make the smallest complete change using the responsibility map above.
-3. Run `npm run build` after JavaScript changes. It checks all application and
-   tooling JavaScript syntax and relative module import paths.
+3. Run `npm run build` after JavaScript changes. It checks application/tooling
+   JavaScript, relative imports, and original sprite dimensions/checksums.
+   Run `npm test` when changing practice simulation or sprite-frame rules.
 4. Verify the affected behavior in a browser. For broad runtime refactors, check
    artwork loading, defeat, resurrection, the chicken, keyboard controls, and a
    narrow viewport. Check sound or reduced motion when those paths change.
@@ -95,7 +102,8 @@ coherent game version, including its required unchanged files.
 ## Commands
 
 - `npm run dev`: serve the game over HTTP at localhost:3000.
-- `npm run build`: validate JavaScript and relative import paths.
+- `npm run build`: validate JavaScript, relative imports, and original sprites.
+- `npm test`: verify practice simulation, replay, health, and frame rules.
 - `npm run deploy`: deploy using an already authorized Cloudflare environment.
 - Use the supported managed preview for browser QA in ChatGPT Work.
   ES modules require HTTP; opening `index.html` directly as a file is unsupported.

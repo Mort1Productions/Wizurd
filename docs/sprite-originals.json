@@ -1,0 +1,58 @@
+[
+  {
+    "file": "sBatDie_strip7.png",
+    "sha256": "4ba145690c8803e188d449c650815099d8ac0ee677f46ea0a791c1d247425c3f"
+  },
+  {
+    "file": "sBat_strip3.png",
+    "sha256": "687420c948a5457cc8757839a0f8ff230d38adc788d86d0ac74793e2125b5360"
+  },
+  {
+    "file": "sChickenAttack_strip6.png",
+    "sha256": "09816f26a3c008e17b564b3f4e1c81bfacdd72d0588755df425f85ff5ad5d5c4"
+  },
+  {
+    "file": "sChickenDie_strip6.png",
+    "sha256": "fa89f4cec89fed99817b9a628c288fb94d2d66a87ea0c8b6e740ce69c88139e4"
+  },
+  {
+    "file": "sChicken_strip4.png",
+    "sha256": "f4b0eed9d54881ba1dfb2fd1b9e06a00f9ca345ad8e3a28b59e9bd8333b25307"
+  },
+  {
+    "file": "sHatSkull.png",
+    "sha256": "5f99a8b6806ee857213781d64e082a06aec1b3eca3170dd7d51990c61b7e7859"
+  },
+  {
+    "file": "sOrcAttack_strip5.png",
+    "sha256": "14927ea9ad58b12507c03572df8d08a2f81cf480de43d4f66b0002e03af84675"
+  },
+  {
+    "file": "sOrcAttack_strip6.png",
+    "sha256": "699c660602dc611d8e757eb4989a1b5d0a17dbf10bbbe5a7ca6e5a7809204573"
+  },
+  {
+    "file": "sOrcDie_strip5.png",
+    "sha256": "971ef48265e714ee7931fdfcda87bc98ac3a928c893908d031f0f86901df9282"
+  },
+  {
+    "file": "sOrcHurt_strip5.png",
+    "sha256": "92ef410afc29092cfa2dadf00614306a11ad728b6c9dad9258e22e544aae7e2a"
+  },
+  {
+    "file": "sOrc_strip5.png",
+    "sha256": "d699fab543b130bce9394d9640300439330d44e1b72ac35fffad934af4691a02"
+  },
+  {
+    "file": "sPlayerAttackSlash_strip16.png",
+    "sha256": "4c3b726621fb43bf7c82028430662c919fc4eb987a22b5882a6b35c1c1f4e550"
+  },
+  {
+    "file": "sPlayerHurt_strip4.png",
+    "sha256": "5ca659f068482ad9108c2ed15173a009d2822273abd7e839b9dab447fb5b9185"
+  },
+  {
+    "file": "sPlayer_strip12.png",
+    "sha256": "51551081e851e366be77fd37c591e3e042653bb5cbc21d6fb7ffccb3557ccd18"
+  }
+]

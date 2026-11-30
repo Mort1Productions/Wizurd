@@ -24,3 +24,5 @@ for (const file of files) {
   }
 }
 console.log(`Checked syntax and relative import paths in ${files.length} JavaScript files.`);
+
+await import("./check-sprites.mjs");

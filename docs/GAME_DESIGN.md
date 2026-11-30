@@ -1,7 +1,8 @@
 # Wizurd online game proposal
 
 Status: discussion draft, 2026-11-30. These rules are suggestions, not implemented
-features or finalized decisions. The published game remains the wizard click test.
+features or finalized decisions. The published game offers a browser-local
+practice arena and the original click test. Online progression remains planned.
 
 ## Player idea
 
