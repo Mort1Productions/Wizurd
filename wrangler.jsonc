@@ -2,7 +2,10 @@
   "$schema": "https://unpkg.com/wrangler/config-schema.json",
   "name": "wizurd",
   "compatibility_date": "2026-11-26",
+  "main": "./server/index.js",
   "assets": {
-    "directory": "./public"
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
   }
 }

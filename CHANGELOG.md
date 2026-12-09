@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.3.0 — 2026-12-09
+
+- Replaced the home page with a concise online Camp, Arena, Collection, and Ranking.
+- Added ten real prototype logins, optional names on entry, and saved name changes.
+- Added server-owned daily upgrades, three snapshot duels, goblin/slime fallback,
+  unopened win chests, and strict higher-power automatic equipment replacement.
+- Added a once-daily hunt, unranked practice, fighting styles, and saved replays
+  with pause, speed, skip, and replay controls.
+- Generated matching goblin, slime, chest, equipment, and forest camp art using the
+  supplied sprites as references. Preserved all fourteen original sprite files.
+- Added an isolated Wizurd custom-auth gateway and hourly daily-processing job
+  without changing Mortplash or shared Supabase Auth settings.
+- Added secure HttpOnly sessions, claim ownership checks, bounded JSON requests,
+  and rollback-only backend verification. Equal-speed initiative is seeded fairly.
+- Preserved the local 0.2 arena at `practice.html` and original `click-test.html`.
+
 ## 0.2.0 — 2026-11-30
 
 - Integrated all fourteen supplied sprite PNGs without changing their original bytes.

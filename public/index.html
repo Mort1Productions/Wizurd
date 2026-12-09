@@ -1,76 +1,119 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#101b19">
-    <meta name="description" content="A wizard, a chicken, and a very questionable adventure. Try Wizurd's pixel-art practice arena.">
-    <title>Wizurd — Forest arena</title>
-    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="./style.css">
-    <script src="./arena.js" type="module"></script>
-  </head>
-  <body>
-    <main class="game arena-game">
-      <header class="masthead">
-        <span class="studio">MORT1 PRODUCTIONS</span>
-        <h1>WIZURD<span aria-hidden="true">✦</span></h1>
-        <p>Small wizard. Questionable odds.</p>
-        <span class="playtest-label">TRAINING ARENA <span>v0.2.0</span></span>
-      </header>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10201a">
+  <meta name="description" content="A small wizard. A new adventure every day.">
+  <title>Wizurd</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./game.css">
+  <script src="./prototype.js" type="module"></script>
+</head>
+<body class="signed-out">
+<div class="ambient" aria-hidden="true"></div>
+<div class="app-shell">
+  <header class="topbar">
+    <a class="wordmark" href="./" aria-label="Wizurd home">WIZURD<span>✦</span></a>
+    <nav id="navigation" class="navigation" aria-label="Game" hidden>
+      <button data-view="camp" class="nav-button active">Camp</button>
+      <button data-view="arena" class="nav-button">Arena</button>
+      <button data-view="collection" class="nav-button">Collection</button>
+      <button data-view="ranking" class="nav-button">Ranking</button>
+    </nav>
+    <div id="account-controls" class="account-controls" hidden>
+      <button id="sound-toggle" class="icon-button" aria-label="Mute sound" aria-pressed="false"></button>
+      <button id="account-button" class="account-button"></button>
+    </div>
+  </header>
 
-      <section class="encounter arena-encounter" aria-label="Practice arena">
-        <div class="arena-heading">
-          <span class="arena-indicator"><span aria-hidden="true">✦</span> THE FOREST CLEARING</span>
-          <span id="arena-status" role="status">LOADING</span>
+  <main>
+    <section id="entry" class="entry">
+      <div class="entry-character"><canvas id="entry-portrait" width="96" height="100" aria-label="A wizard and chicken"></canvas></div>
+      <form id="entry-form" class="entry-card">
+        <h1>Welcome, wizard.</h1>
+        <label>Login<input id="login" name="username" autocomplete="username" required maxlength="24" autocapitalize="none" spellcheck="false"></label>
+        <label>Password<input id="password" name="password" type="password" autocomplete="current-password" required maxlength="72"></label>
+        <label>Character name <span class="optional">optional</span><input id="entry-name" name="nickname" autocomplete="nickname" minlength="2" maxlength="18"></label>
+        <p id="login-error" class="form-error" role="alert"></p>
+        <button id="enter-button" class="button primary full" type="submit" disabled>Loading…</button>
+      </form>
+      <span class="prototype-stamp">PROTOTYPE 0.3</span>
+    </section>
+
+    <section id="game" hidden>
+      <div id="camp-view" class="view camp-layout">
+        <aside id="profile-panel" class="profile-panel"></aside>
+        <div class="camp-center">
+          <section class="world-panel">
+            <div class="world-heading"><span class="eyebrow">THE HOLLOW</span><span id="day-label" class="day-badge">Day 1</span></div>
+            <div id="camp-canvas-wrap" class="canvas-wrap"><canvas id="camp-world" width="400" height="225" role="img" aria-label="Your wizard's forest camp"></canvas></div>
+            <div class="camp-actions">
+              <button id="hunt-button" data-action="hunt" class="button primary">Daily hunt</button>
+              <button data-action="practice" class="button secondary">Practice</button>
+            </div>
+          </section>
+          <section class="reward-panel">
+            <div class="section-heading"><h2>Chests <span id="chest-count"></span></h2><button id="open-all" data-action="open-all" class="text-button">Open all</button></div>
+            <div id="chest-shelf" class="chest-shelf"></div>
+          </section>
         </div>
-        <div class="arena-frame" id="arena-frame">
-          <div class="arena-stage" id="arena-stage">
-            <canvas id="arena-world" width="320" height="220" role="img" aria-label="A wizard and chicken face an orc in a pixel-art forest"></canvas>
-            <span class="arena-ground-label" id="battle-count">THE FOREST CLEARING</span>
-          </div>
-        </div>
-        <div class="arena-roster">
-          <div class="fighter-card">
-            <div><strong id="wizard-name">Your wizard</strong><span id="wizard-hp">30 / 30 HP</span></div>
-            <meter id="wizard-health" min="0" max="30" value="30" aria-label="Your wizard health"></meter>
-          </div>
-          <span class="versus" aria-hidden="true">VS</span>
-          <div class="fighter-card enemy-card">
-            <div><strong id="enemy-name">Forest orc</strong><span id="enemy-hp">39 / 39 HP</span></div>
-            <meter id="enemy-health" min="0" max="39" value="39" aria-label="Forest orc health"></meter>
-          </div>
-        </div>
-        <div class="companion" id="companion"><span><span aria-hidden="true">✧</span> <span id="chicken-name">Chicken</span> companion</span><span id="chicken-hp">10 / 10 HP</span></div>
+        <aside id="equipment-panel" class="equipment-panel"></aside>
+      </div>
+      <section id="arena-view" class="view page-panel" hidden>
+        <div class="page-heading"><div><span class="eyebrow">DAILY DUELS</span><h1>Arena</h1></div><button data-action="practice" class="button secondary">Practice</button></div>
+        <div id="arena-list" class="arena-list"></div>
       </section>
-
-      <div class="arena-instructions" aria-live="polite" aria-atomic="true">
-        <h2 id="arena-message">A wizard. A chicken. Trouble.</h2>
-        <p id="arena-hint">Choose an opponent and watch the battle unfold.</p>
-      </div>
-
-      <div class="arena-actions">
-        <label class="opponent-select" for="opponent"><span>OPPONENT</span><select id="opponent"><option value="orc">Forest orc</option><option value="bat">Cave bat</option></select></label>
-        <button class="restart fight-button" id="fight" type="button" disabled>Loading sprites…</button>
-      </div>
-      <div class="arena-tools" aria-label="Battle controls">
-        <button id="pause" type="button" aria-pressed="false" disabled>Pause</button>
-        <button id="skip" type="button" disabled>Skip battle</button>
-        <button id="replay" type="button" disabled>Replay</button>
-        <button id="speed" type="button" aria-label="Change battle speed">1× speed</button>
-        <button id="sound" type="button" aria-pressed="true">Sound on</button>
-      </div>
-
-      <section class="arena-notebook" aria-label="Battle journal and wardrobe">
-        <div class="battle-journal"><h2>FIELD NOTES</h2><ol id="battle-log"><li>Your next very short adventure starts here.</li></ol></div>
-        <button class="hat-toggle" id="hat-toggle" type="button" aria-pressed="false">
-          <span class="hat-icon" aria-hidden="true"><img src="./assets/sprites/sHatSkull.png" alt="" width="64" height="64"></span>
-          <span><span class="wardrobe-label">WARDROBE</span><span id="hat-label">Try skull hat</span></span>
-        </button>
+      <section id="collection-view" class="view page-panel" hidden>
+        <div class="page-heading"><div><span class="eyebrow">YOUR FINDS</span><h1>Collection</h1></div><span id="inventory-count" class="count-label"></span></div>
+        <div id="inventory-grid" class="inventory-grid"></div>
       </section>
+      <section id="ranking-view" class="view page-panel" hidden>
+        <div class="page-heading"><div><span class="eyebrow">THE HOLLOW</span><h1>Ranking</h1></div><span id="ranking-you" class="count-label"></span></div>
+        <div id="ranking-list" class="ranking-list"></div>
+      </section>
+    </section>
+    <div id="global-error" class="global-error" role="alert" hidden></div>
+  </main>
+</div>
 
-      <footer class="arena-footer">PRACTICE MODE · NO PROGRESS IS SAVED.<br><a href="./click-test.html">Play the original click test</a></footer>
-      <noscript><p class="error">Please enable JavaScript to play.</p></noscript>
-    </main>
-  </body>
+<dialog id="account-dialog" class="small-dialog" aria-labelledby="account-title">
+  <header class="dialog-heading"><h2 id="account-title">Your wizard</h2><button class="icon-button" data-close="account-dialog" aria-label="Close account"></button></header>
+  <form id="name-form"><label>Character name<input id="rename-input" minlength="2" maxlength="18" required autocomplete="nickname"></label><button class="button primary full" type="submit">Save name</button></form>
+  <button id="logout-button" class="text-button logout-button" type="button">Log out</button>
+</dialog>
+
+<dialog id="loot-dialog" class="loot-dialog" aria-labelledby="loot-title">
+  <button class="icon-button loot-close" data-close="loot-dialog" aria-label="Close chest"></button>
+  <div id="loot-rays" class="loot-rays" aria-hidden="true"></div>
+  <canvas id="loot-canvas" width="96" height="96" aria-hidden="true"></canvas>
+  <span id="loot-rarity" class="eyebrow">CHEST</span>
+  <h2 id="loot-title">Opening…</h2>
+  <p id="loot-power"></p>
+  <p id="loot-equipped" class="equipped-message"></p>
+  <button id="loot-next" class="button primary full" data-action="next-loot" disabled>Opening…</button>
+</dialog>
+
+<dialog id="battle-dialog" class="battle-dialog" aria-labelledby="battle-result">
+  <div class="battle-topline"><span id="battle-source" class="eyebrow"></span><button class="icon-button" data-close="battle-dialog" aria-label="Close battle"></button></div>
+  <div class="battle-hud">
+    <div><strong id="battle-hero-name"></strong><span id="battle-hero-hp"></span><meter id="battle-hero-health" min="0" max="1" value="1"></meter></div>
+    <span class="versus">VS</span>
+    <div class="enemy-hud"><strong id="battle-enemy-name"></strong><span id="battle-enemy-hp"></span><meter id="battle-enemy-health" min="0" max="1" value="1"></meter></div>
+  </div>
+  <div id="battle-canvas-wrap" class="canvas-wrap"><canvas id="battle-world" width="400" height="225" role="img" aria-label="Automatic wizard battle"></canvas></div>
+  <div class="battle-bottom">
+    <h2 id="battle-result">Duel</h2><p id="battle-event" aria-live="off"></p>
+    <div class="battle-controls">
+      <button id="battle-pause" class="button secondary">Pause</button>
+      <button id="battle-speed" class="button secondary">1×</button>
+      <button id="battle-skip" class="button secondary">Skip</button>
+      <button id="battle-replay" class="button secondary" hidden>Replay</button>
+      <button id="battle-done" class="button primary" data-close="battle-dialog" hidden>Done</button>
+    </div>
+  </div>
+</dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+<noscript><p class="noscript">Enable JavaScript to play.</p></noscript>
+</body>
 </html>

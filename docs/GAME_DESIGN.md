@@ -1,8 +1,10 @@
 # Wizurd online game proposal
 
-Status: discussion draft, 2026-11-30. These rules are suggestions, not implemented
-features or finalized decisions. The published game offers a browser-local
-practice arena and the original click test. Online progression remains planned.
+Original discussion draft: 2026-11-30. The online 0.3 prototype now implements
+the core daily levels, snapshot duels, chests, automatic equipment, fighting
+styles, collection, and ranking. See [current prototype rules](PROTOTYPE.md).
+The suggestions below remain a design reference; optional features are not
+automatically implemented or finalized decisions.
 
 ## Player idea
 

@@ -3,3 +3,7 @@ node_modules/
 .env
 .env.*
 .openai/
+*.private.*
+*-test-accounts.csv
+public/__qa*
+server-draft/

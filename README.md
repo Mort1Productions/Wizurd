@@ -1,76 +1,68 @@
 # Wizurd
 
-A pixel-art practice arena: a wizard and chicken companion automatically fight a
-forest orc or a cave bat. Choose an opponent, start a battle, pause, skip, replay,
-or switch between 1× and 2× speed. The skull-hat toggle previews a cosmetic item.
+An online pixel-art daily battler, hosted at https://wizurd.mort1.workers.dev/.
 
-This is a browser-local playtest. Login, saved characters, daily progression,
-matchmaking, and reward chests remain planned features. Practice battles do not
-save progress or grant equipment.
+Enter with one of the ten provisioned test accounts, optionally choose a new
+character name, and visit your forest camp. Each UTC day your wizard gains a
+level and fights three saved automatic duels. Wins leave unopened chests;
+better equipment equips automatically. Goblins and slimes fill empty match slots.
 
-The [original click-to-defeat wizard test](public/click-test.html) remains
-available through the link below the arena. It retains resurrection, keyboard
-controls, and the original artwork.
+- **Camp:** character stats, fighting style, equipment, chests, daily hunt.
+- **Arena:** saved daily results and animated replays.
+- **Collection:** every opened item, including weaker finds.
+- **Ranking:** standings and unranked sparring.
 
-## Artwork
+The once-daily hunt can earn one additional chest. Practice grants no rewards.
+Replay, pause, skip, speed, sound, keyboard focus, and reduced motion are supported.
+See [prototype rules and limits](docs/PROTOTYPE.md).
 
-The fourteen uploaded sprites are used unchanged, with explicit frame dimensions,
-separate directional groups, aligned animation pivots, nearest-neighbor rendering,
-and integer scaling. See [sprite analysis](docs/SPRITES.md).
-The original forest and hit sound come from Morten's `v0.7_AutoRPG.zip`.
-Reduced-motion preferences are respected.
+## Accounts
 
-## Run locally
+The ten logins are `player01` through `player10`, each with a different generated
+password delivered privately to the project owner. Passwords, hashes, and account
+seed files are intentionally absent from this repository. Names can change on
+entry or through the account button. Public signup and password recovery are
+not implemented in this prototype.
+
+## Run and verify
 
 With Node.js installed:
 
 ```sh
 npm run dev
+npm run build
+npm test
 ```
 
-Open `http://localhost:3000`. There are no application dependencies or database
-requirements. Use HTTP rather than opening HTML directly: the game uses ES modules.
+Open http://localhost:3000 over HTTP. There are no application dependencies.
+The online API connects to the existing Wizurd backend. It uses a public
+Supabase publishable key and tightly scoped RPC, never a service-role key.
 
-- `npm run build`: validate all application/tooling JavaScript, relative import
-  paths, and uploaded sprite dimensions/checksums.
-- `npm test`: test practice battles, replay consistency, health and death rules,
-  and directional animation frames.
+The preserved [local practice arena](public/practice.html) and
+[original click test](public/click-test.html) also work without the backend.
+All fourteen uploaded sprites remain byte-for-byte unchanged. New generated
+artwork follows their style; see [artwork notes](docs/ART_V3.md).
 
-## Editing the game
+## Editing
 
-Read [AGENTS.md](AGENTS.md) before making changes.
+Read [AGENTS.md](AGENTS.md) for module ownership, focused changes, and release
+checks. Online UI, artwork, world drawing, API transport, and server rules have
+separate owners. A small character or layout change need only touch its owner
+and necessary callers. Deployment still publishes one coherent game version.
 
-| Change | File |
-| --- | --- |
-| Character stats, sheets, pivots, drawing | `public/js/characters.js` |
-| Generic sprite frames and image loading | `public/js/sprites.js` |
-| Practice battle simulation and replay | `public/js/training.js` |
-| Arena world drawing and effects | `public/js/arena-renderer.js` |
-| Arena messages, controls, accessibility | `public/js/arena-ui.js` |
-| Arena startup, input, timing | `public/arena.js` |
-| Original click-test rules and presentation | `public/js/combat.js`, `renderer.js`, `ui.js`, `public/game.js` |
-| Local settings / audio | `public/js/config.js` / `public/js/audio.js` |
-| Page structure / styling | `public/index.html` / `public/style.css` |
-
-Edit the owning file and any necessary callers. A new feature can reasonably
-touch several modules; a character value change should normally stay in the
-character module. Cloudflare still deploys a coherent game version.
-
-The [online game design](docs/GAME_DESIGN.md) is a discussion draft.
-
-## Backend isolation
-
-See [supabase/README.md](supabase/README.md) for Wizurd's isolated settings area
-inside Mort1 Server and the restrictions protecting Mortplash. Both current game
-modes use bundled local settings; neither connects to the hosted database.
+Authoritative progression, battles, rewards, and equipment live in the database.
+The browser displays saved event logs and cannot grant loot or reroll results.
+See [backend isolation and maintenance](supabase/README.md) before backend work.
 
 ## Cloudflare
 
-The `public` directory contains the complete game. For Cloudflare Workers Builds:
+Workers Builds publishes production branch `main`:
 
-- Production branch: `main`
-- Build command: `npm run build`
-- Deploy command: `npx wrangler deploy`
+- Build: `npm run build`
+- Deploy: `npx wrangler deploy`
+- Worker entry: `server/index.js`
+- Assets: `public/`
+- Worker runs first for `/api/*`; other requests use static assets.
 
-`wrangler.jsonc` configures static assets and Worker name `wizurd`.
-For Cloudflare Pages, the output directory is `public`; no bundler is required.
+`wrangler.jsonc` owns deployment configuration. A static-only Pages deployment
+cannot run the online API; use this Worker configuration.

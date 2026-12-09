@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101b19">
+    <meta name="description" content="A wizard, a chicken, and a very questionable adventure. Try Wizurd's pixel-art practice arena.">
+    <title>Wizurd — Forest arena</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./style.css">
+    <script src="./arena.js" type="module"></script>
+  </head>
+  <body>
+    <main class="game arena-game">
+      <header class="masthead">
+        <span class="studio">MORT1 PRODUCTIONS</span>
+        <h1>WIZURD<span aria-hidden="true">✦</span></h1>
+        <p>Small wizard. Questionable odds.</p>
+        <span class="playtest-label">TRAINING ARENA <span>v0.2.0</span></span>
+      </header>
+
+      <section class="encounter arena-encounter" aria-label="Practice arena">
+        <div class="arena-heading">
+          <span class="arena-indicator"><span aria-hidden="true">✦</span> THE FOREST CLEARING</span>
+          <span id="arena-status" role="status">LOADING</span>
+        </div>
+        <div class="arena-frame" id="arena-frame">
+          <div class="arena-stage" id="arena-stage">
+            <canvas id="arena-world" width="320" height="220" role="img" aria-label="A wizard and chicken face an orc in a pixel-art forest"></canvas>
+            <span class="arena-ground-label" id="battle-count">THE FOREST CLEARING</span>
+          </div>
+        </div>
+        <div class="arena-roster">
+          <div class="fighter-card">
+            <div><strong id="wizard-name">Your wizard</strong><span id="wizard-hp">30 / 30 HP</span></div>
+            <meter id="wizard-health" min="0" max="30" value="30" aria-label="Your wizard health"></meter>
+          </div>
+          <span class="versus" aria-hidden="true">VS</span>
+          <div class="fighter-card enemy-card">
+            <div><strong id="enemy-name">Forest orc</strong><span id="enemy-hp">39 / 39 HP</span></div>
+            <meter id="enemy-health" min="0" max="39" value="39" aria-label="Forest orc health"></meter>
+          </div>
+        </div>
+        <div class="companion" id="companion"><span><span aria-hidden="true">✧</span> <span id="chicken-name">Chicken</span> companion</span><span id="chicken-hp">10 / 10 HP</span></div>
+      </section>
+
+      <div class="arena-instructions" aria-live="polite" aria-atomic="true">
+        <h2 id="arena-message">A wizard. A chicken. Trouble.</h2>
+        <p id="arena-hint">Choose an opponent and watch the battle unfold.</p>
+      </div>
+
+      <div class="arena-actions">
+        <label class="opponent-select" for="opponent"><span>OPPONENT</span><select id="opponent"><option value="orc">Forest orc</option><option value="bat">Cave bat</option></select></label>
+        <button class="restart fight-button" id="fight" type="button" disabled>Loading sprites…</button>
+      </div>
+      <div class="arena-tools" aria-label="Battle controls">
+        <button id="pause" type="button" aria-pressed="false" disabled>Pause</button>
+        <button id="skip" type="button" disabled>Skip battle</button>
+        <button id="replay" type="button" disabled>Replay</button>
+        <button id="speed" type="button" aria-label="Change battle speed">1× speed</button>
+        <button id="sound" type="button" aria-pressed="true">Sound on</button>
+      </div>
+
+      <section class="arena-notebook" aria-label="Battle journal and wardrobe">
+        <div class="battle-journal"><h2>FIELD NOTES</h2><ol id="battle-log"><li>Your next very short adventure starts here.</li></ol></div>
+        <button class="hat-toggle" id="hat-toggle" type="button" aria-pressed="false">
+          <span class="hat-icon" aria-hidden="true"><img src="./assets/sprites/sHatSkull.png" alt="" width="64" height="64"></span>
+          <span><span class="wardrobe-label">WARDROBE</span><span id="hat-label">Try skull hat</span></span>
+        </button>
+      </section>
+
+      <footer class="arena-footer">PRACTICE MODE · NO PROGRESS IS SAVED.<br><a href="./click-test.html">Play the original click test</a></footer>
+      <noscript><p class="error">Please enable JavaScript to play.</p></noscript>
+    </main>
+  </body>
+</html>
