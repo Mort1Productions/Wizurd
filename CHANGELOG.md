@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.2 — 2026-12-11
+
+- Added sequential viewing of today's unwatched battles and refresh at daily reset.
+- Prevented overlapping background refresh requests.
+- Allowed account access if artwork fails to load.
+- Added collection notifications for dismissed loot reveals and clarified equipment timing.
+- No backend or shared database changes.
+
+
 ## 0.3.1 — 2026-12-11
 
 - Added optional spoiler-free battle history and 4× replay speed.

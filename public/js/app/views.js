@@ -36,7 +36,7 @@ export function renderGame(data,view) {
     <div class="record"><span>${p.wins} wins</span><span>${p.losses} losses</span></div>`;
   $("equipment-panel").innerHTML=`<div class="section-heading"><h2>Equipment</h2></div><div class="equipment-list">
     ${slots.map(slot=>{const item=data.equipment[slot];return `<div class="equipment-row rarity-${e(item?.tier||"empty")}">${sprite(slot)}<div><span class="slot-label">${titles[slot]}</span><strong>${item?e(item.name):"—"}</strong></div>${item?`<span class="power">+${item.power}</span>`:""}</div>`;}).join("")}
-    </div><span class="auto-equip-note">${icon("spark")} Better finds equip automatically</span>`;
+    </div><span class="auto-equip-note">${icon("spark")} Better finds equip automatically · changes affect future duels</span>`;
   const count=data.pendingChestCount??data.chests.length;
   $("chest-count").textContent=count?String(count):"";
   $("open-all").hidden=count<2;

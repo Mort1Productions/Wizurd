@@ -16,8 +16,9 @@ const audio=createAudio(audioSettings);
 let data=null,view="camp",busy=false,assetsReady=false,campFrame=null;
 let sequence=0,applied=0,lootQueue=[],lootFrame=null;
 let battle=null,battleTime=0,battleLast=null,battleFrame=null,battlePaused=false,battleSpeed=1,battleHeard=0;
-let nextRefresh=0;
+let nextRefresh=0, refreshPending=false, resetRequested=null, watchQueue=[];
 const watched=new Set();
+$('watch-all').addEventListener('click',()=>{if(!data)return;watchQueue=data.battles.filter(b=>b.day===String(data.serverTime).slice(0,10)&&b.source!=='practice'&&!watched.has(b.id)&&b.events?.length);const first=watchQueue.shift();if(first)playBattle(first);else showToast('No unwatched battles today.');});
 function applyReviewOptions(){
   for(const el of document.querySelectorAll('[data-result]'))el.hidden=$('hide-results').checked&&!watched.has(el.dataset.result);
   for(const el of document.querySelectorAll('.inventory-item'))el.hidden=!!(($('slot-filter').value&&el.dataset.slot!==$('slot-filter').value)||($('rarity-filter').value&&el.dataset.tier!==$('rarity-filter').value));
@@ -34,7 +35,7 @@ function renderSound() {
 }
 renderSound();
 function accept(next,ticket) {
-  if(!next||ticket<applied||!assetsReady)return;
+  if(!next||ticket<applied)return;
   applied=ticket;next.clockOffset=Date.parse(next.serverTime)-Date.now();data=next;
   renderGame(data,view);applyReviewOptions();updateCountdown(data);camp.resize();drawCamp();
 }
@@ -58,7 +59,7 @@ async function action(name,payload={}) {
 }
 function handleError(error) {
   if(!data&&error.status===401){$("login-error").textContent=error.message;return;}
-  if(error.status===401&&data){data=null;watched.clear();applied=++sequence;haltCamp();showEntry();}
+  if(error.status===401&&data){data=null;watched.clear();watchQueue=[];resetRequested=null;applied=++sequence;haltCamp();showEntry();}
   showToast(error.message||"Something went wrong.",true);
 }
 async function mutate(task) {
@@ -69,7 +70,7 @@ async function mutate(task) {
 }
 $("entry-form").addEventListener("submit",async event=>{
   event.preventDefault();
-  if(busy||!assetsReady)return;
+  if(busy)return;
   $("login-error").textContent="";
   await mutate(async()=>{
     const result=await action("login",{login:$("login").value.trim(),password:$("password").value,name:$("entry-name").value.trim()});
@@ -83,7 +84,7 @@ $("name-form").addEventListener("submit",event=>{
   event.preventDefault();mutate(async()=>{await action("rename",{name:$("rename-input").value.trim()});$("account-dialog").close();showToast("Name saved.");});
 });
 $("logout-button").addEventListener("click",()=>mutate(async()=>{
-  await action("logout");data=null;watched.clear();applied=++sequence;haltCamp();showEntry();$("account-dialog").close();$("login").focus();
+  await action("logout");data=null;watched.clear();watchQueue=[];resetRequested=null;applied=++sequence;haltCamp();showEntry();$("account-dialog").close();$("login").focus();
 }));
 $("sound-toggle").addEventListener("click",()=>{
   audioSettings.sound_enabled=!audioSettings.sound_enabled;
@@ -99,7 +100,7 @@ document.addEventListener("click",event=>{
   if(!button||!data)return;
   const kind=button.dataset.action;
   if(kind==="style")mutate(async()=>{await action("style",{style:button.dataset.style});showToast("Fighting style saved.");});
-  else if(kind==="watch"){const replay=data.battles.find(b=>b.id===button.dataset.id);if(replay)playBattle(replay);}
+  else if(kind==="watch"){const replay=data.battles.find(b=>b.id===button.dataset.id);if(replay){watchQueue=[];playBattle(replay);}}
   else if(kind==="hunt"){
     const old=data.battles.find(b=>b.id===button.dataset.replay);
     if(old)playBattle(old);else mutate(async()=>{const result=await action("hunt");if(result.battle)playBattle(result.battle);});
@@ -133,7 +134,7 @@ async function openChests(kind,payload={}) {
       lootQueue=(result.opened||[]).filter(entry=>!entry.alreadyOpened);
       cancelAnimationFrame(lootFrame);lootFrame=null;
       if(!lootQueue.length){$("loot-dialog").close();showToast("Already collected.");return;}
-      if(!$("loot-dialog").open){lootQueue=[];return;}
+      if(!$("loot-dialog").open){showToast(`${lootQueue.length} new finds in your collection.`);lootQueue=[];return;}
       nextLoot();
     }catch(error){if(lootFrame!==null)cancelAnimationFrame(lootFrame);lootFrame=null;$("loot-dialog").close();throw error;}
   });
@@ -152,7 +153,7 @@ function nextLoot() {
   $("loot-next").disabled=false;$("loot-next").textContent=lootQueue.length?`Next · ${lootQueue.length}`:"Lovely";
   $("loot-next").focus({preventScroll:true});
 }
-$("loot-dialog").addEventListener("close",()=>{if(lootFrame!==null)cancelAnimationFrame(lootFrame);lootFrame=null;lootQueue=[];});
+$("loot-dialog").addEventListener("close",()=>{if(lootFrame!==null)cancelAnimationFrame(lootFrame);lootFrame=null;if(lootQueue.length)showToast(`${lootQueue.length} additional finds in your collection.`);lootQueue=[];});
 
 function playBattle(replay) {
   if(!replay?.events?.length){showToast("Replay unavailable.",true);return;}
@@ -198,7 +199,7 @@ $("battle-pause").addEventListener("click",()=>{battlePaused=!battlePaused;battl
 $("battle-speed").addEventListener("click",()=>{battleSpeed=battleSpeed===4?1:battleSpeed*2;$("battle-speed").textContent=battleSpeed+"×";});
 $("battle-skip").addEventListener("click",()=>{battleTime=battle.duration;battleHeard=battle.events.length;renderBattle(performance.now());$("battle-done").focus();});
 $("battle-replay").addEventListener("click",()=>playBattle(battle));
-$("battle-dialog").addEventListener("close",()=>{if(battleFrame!==null)cancelAnimationFrame(battleFrame);battleFrame=null;battleLast=null;drawCamp();});
+$("battle-dialog").addEventListener("close",()=>{if(battleFrame!==null)cancelAnimationFrame(battleFrame);battleFrame=null;battleLast=null;const next=data&&battle&&watched.has(battle.id)?watchQueue.shift():null;if(next)playBattle(next);else{watchQueue=[];drawCamp();}});
 window.addEventListener("resize",()=>{camp.resize();drawCamp();if($("battle-dialog").open){arena.resize();renderBattle(performance.now());}});
 motion.addEventListener("change",()=>{drawCamp();if($("battle-dialog").open)renderBattle(performance.now());});
 document.addEventListener("visibilitychange",()=>{
@@ -206,10 +207,11 @@ document.addEventListener("visibilitychange",()=>{
   else{drawCamp();if($("battle-dialog").open)startBattleLoop();refresh();}
 });
 async function refresh() {
-  if(!data||busy||document.hidden||document.querySelector("dialog[open]"))return;
-  try{await action("state");}catch(error){handleError(error);}
+  if(!data||busy||refreshPending||document.hidden||document.querySelector("dialog[open]"))return;
+  refreshPending=true;
+  try{await action("state");}catch(error){handleError(error);}finally{refreshPending=false;}
 }
-setInterval(()=>{if(data)updateCountdown(data);if(Date.now()>nextRefresh){nextRefresh=Date.now()+60000;refresh();}},1000);
+setInterval(()=>{if(data){updateCountdown(data);if(Date.now()+data.clockOffset>=Date.parse(data.nextReset)&&resetRequested!==data.nextReset&&!busy&&!refreshPending&&!document.hidden&&!document.querySelector('dialog[open]')){resetRequested=data.nextReset;nextRefresh=Date.now()+60000;refresh();}}if(Date.now()>nextRefresh){nextRefresh=Date.now()+60000;refresh();}},1000);
 
 const artReady=loadArt().then(()=>{
   assetsReady=true;$("enter-button").disabled=false;$("enter-button").textContent="Enter";
@@ -217,8 +219,8 @@ const artReady=loadArt().then(()=>{
   drawActor(ctx,{kind:"wizard",action:"idle"},{x:58,y:82,now:0,scale:3});
   drawActor(ctx,{kind:"chicken",action:"idle"},{x:18,y:92,now:0,scale:2});
 }).catch(error=>{
-  $("global-error").hidden=false;$("global-error").textContent="Artwork could not load. Please reload.";
-  $("enter-button").textContent="Reload to play";console.error(error);
+  $("global-error").hidden=false;$("global-error").textContent="Artwork could not load. Account access remains available; reload to restore graphics.";
+  $("enter-button").disabled=false;$("enter-button").textContent="Enter";console.error(error);
 });
 await Promise.all([artReady,(async()=>{
   try{const result=await request("state");if(result.data){await artReady;accept(result.data,++sequence);}}
