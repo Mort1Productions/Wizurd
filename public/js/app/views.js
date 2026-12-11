@@ -20,7 +20,7 @@ export function renderGame(data,view) {
   document.body.classList.remove("signed-out");
   $("entry").hidden=true;$("game").hidden=false;$("navigation").hidden=false;$("account-controls").hidden=false;
   $("account-button").innerHTML=`${icon("user")}<span>${e(p.name)}</span>`;
-  $("day-label").textContent=`Day ${p.level}`;
+  $("day-label").textContent=`Level ${p.level}`;
   $("profile-panel").innerHTML=`
     <div class="profile-top"><span class="eyebrow">YOUR WIZARD</span><h1>${e(p.name)}</h1><span class="level-tag">Level ${p.level}</span></div>
     <div class="stats-grid">
@@ -30,7 +30,7 @@ export function renderGame(data,view) {
       <div title="Speed decides who strikes first">${icon("boot")}<strong>${data.stats.speed}</strong><span>Speed</span></div>
     </div>
     <div class="style-section"><h2>Fighting style</h2><div class="style-options">
-      ${[["balanced","Balanced","moon","Balanced stats"],["aggressive","Aggressive","spark","+15% magic, −1 armour"],["defensive","Defensive","shield","+10% health, +2 armour, −5% magic"]].map(([id,label,glyph,title])=>`<button class="style-button ${p.style===id?"selected":""}" data-action="style" data-style="${id}" title="${title}" aria-pressed="${p.style===id}">${icon(glyph)}<span>${label}</span></button>`).join("")}
+      ${[["balanced","Balanced","moon","Balanced stats"],["aggressive","Aggressive","spark","+15% magic, −1 armour"],["defensive","Defensive","shield","+10% health, +2 armour, −5% magic"]].map(([id,label,glyph,title])=>`<button class="style-button ${p.style===id?"selected":""}" data-action="style" data-style="${id}" title="${title}" aria-pressed="${p.style===id}">${icon(glyph)}<span>${label}</span><small class="style-detail">${title}</small></button>`).join("")}
     </div></div>
     <div class="next-day"><span>Next upgrade</span><strong id="reset-countdown">—</strong></div>
     <div class="record"><span>${p.wins} wins</span><span>${p.losses} losses</span></div>`;
@@ -49,15 +49,15 @@ export function renderGame(data,view) {
     <button class="duel-row" data-action="watch" data-id="${e(b.id)}">
       <span class="duel-emblem">${icon(b.source==="hunt"?"camp":b.source==="player"?"user":"swords")}</span>
       <span class="duel-opponent"><strong>${e(b.opponentName)}</strong><span>${relativeDate(b.createdAt,data.serverTime)} · ${b.source==="hunt"?"Hunt":b.source==="player"?"Duel":"Monster"}</span></span>
-      <span class="outcome ${e(b.outcome)}">${b.outcome==="victory"?"Win":b.outcome==="defeat"?"Loss":"Draw"}</span><span class="watch-icon">${icon("play")}</span>
+      <span class="outcome ${e(b.outcome)}" data-result="${e(b.id)}">${b.outcome==="victory"?"Win":b.outcome==="defeat"?"Loss":"Draw"}</span><span class="watch-icon">${icon("play")}</span>
     </button>`).join("")||'<p class="empty-state">Your next battles arrive with the new day.</p>';
   $("inventory-count").textContent=`${data.inventoryTotal??data.inventory.length} finds`;
   $("inventory-grid").innerHTML=data.inventory.map(item=>`
-    <article class="inventory-item rarity-${e(item.tier)}">${sprite(item.art)}<span class="item-tier">${e(item.tier)}</span><h2>${e(item.name)}</h2><strong>+${item.power}</strong><span class="item-state">${data.equipment[item.slot]?.id===item.id?"Equipped":"Collected"}</span></article>`).join("")||'<p class="empty-state">Your first find is waiting in a chest.</p>';
+    <article data-slot="${e(item.slot)}" data-tier="${e(item.tier)}" class="inventory-item rarity-${e(item.tier)}">${sprite(item.art)}<span class="item-tier">${e(item.tier)}</span><h2>${e(item.name)}</h2><strong>+${item.power}</strong><span class="item-state">${data.equipment[item.slot]?.id===item.id?"Equipped":"Collected"}</span></article>`).join("")||'<p class="empty-state">Your first find is waiting in a chest.</p>';
   const rank=data.ladder.find(row=>row.id===p.id)?.rank;
   $("ranking-you").textContent=rank?`You · #${rank}`:"";
   $("ranking-list").innerHTML=data.ladder.map(row=>`
-    <div class="ranking-row ${row.id===p.id?"is-you":""}"><span class="rank">${row.rank<4?icon("crown"):row.rank}</span><div><strong>${e(row.name)}</strong><span>Level ${row.level} · ${row.wins} wins</span></div><strong class="rating">${row.rating}</strong>${row.id!==p.id?`<button class="button small secondary" data-action="spar" data-id="${e(row.id)}">Spar</button>`:'<span class="you-label">You</span>'}</div>`).join("");
+    <div class="ranking-row ${row.id===p.id?"is-you":""}"><span class="rank">${row.rank<4?`${icon("crown")} ${row.rank}`:row.rank}</span><div><strong>${e(row.name)}</strong><span>Level ${row.level} · ${row.wins} wins</span></div><strong class="rating">${row.rating}</strong>${row.id!==p.id?`<button class="button small secondary" data-action="spar" data-id="${e(row.id)}">Spar</button>`:'<span class="you-label">You</span>'}</div>`).join("");
   setView(view);
   paintIcons($("game"));
 }

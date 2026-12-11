@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.1 — 2026-12-11
+
+- Added optional spoiler-free battle history and 4× replay speed.
+- Added collection filters, visible fighting-style explanations and numbered podium ranks.
+- Clarified that the camp badge displays level, not account age.
+- No backend or shared database changes.
+
+
 ## 0.3.0 — 2026-12-09
 
 - Replaced the home page with a concise online Camp, Arena, Collection, and Ranking.
