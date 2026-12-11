@@ -13,7 +13,7 @@ export function createWorld(canvas) {
     ctx.imageSmoothingEnabled=false;
   }
   function background() {
-    if(!art)return false;
+    if(!art){ctx.fillStyle="#10201a";ctx.fillRect(0,0,canvas.width,225);return false;}
     ctx.imageSmoothingEnabled=false;
     ctx.drawImage(art.camp,Math.floor((400-canvas.width)/2),0,canvas.width,225,0,0,canvas.width,225);
     ctx.fillStyle="#06191424";ctx.fillRect(0,0,canvas.width,225);

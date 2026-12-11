@@ -38,7 +38,7 @@
         <p id="login-error" class="form-error" role="alert"></p>
         <button id="enter-button" class="button primary full" type="submit" disabled>Loading…</button>
       </form>
-      <span class="prototype-stamp">PROTOTYPE 0.3</span>
+      <span class="prototype-stamp">PROTOTYPE 0.3.1</span>
     </section>
 
     <section id="game" hidden>
@@ -62,11 +62,11 @@
       </div>
       <section id="arena-view" class="view page-panel" hidden>
         <div class="page-heading"><div><span class="eyebrow">DAILY DUELS</span><h1>Arena</h1></div><button data-action="practice" class="button secondary">Practice</button></div>
-        <div id="arena-list" class="arena-list"></div>
+        <div class="review-options"><label><input id="hide-results" type="checkbox" checked> Hide results until watched</label><button id="watch-all" class="button secondary">Watch today</button></div><div id="arena-list" class="arena-list"></div>
       </section>
       <section id="collection-view" class="view page-panel" hidden>
         <div class="page-heading"><div><span class="eyebrow">YOUR FINDS</span><h1>Collection</h1></div><span id="inventory-count" class="count-label"></span></div>
-        <div id="inventory-grid" class="inventory-grid"></div>
+        <div class="review-options"><label>Slot <select id="slot-filter"><option value="">All</option><option>staff</option><option>hat</option><option>robe</option><option>boots</option><option>amulet</option></select></label><label>Rarity <select id="rarity-filter"><option value="">All</option><option>common</option><option>rare</option><option>epic</option><option>legendary</option></select></label></div><div id="inventory-grid" class="inventory-grid"></div>
       </section>
       <section id="ranking-view" class="view page-panel" hidden>
         <div class="page-heading"><div><span class="eyebrow">THE HOLLOW</span><h1>Ranking</h1></div><span id="ranking-you" class="count-label"></span></div>

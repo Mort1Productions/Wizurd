@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.1 — 2026-12-11
+
+- Added optional spoiler-free battle history, sequential daily replay viewing and 4× replay speed.
+- Added collection filters, visible fighting-style explanations and numbered podium ranks.
+- Refreshes at daily reset and clarifies that level is not account age.
+- Allows account entry when artwork fails, with an explicit warning.
+- No backend or shared database changes.
+
+
 ## 0.3.0 — 2026-12-09
 
 - Replaced the home page with a concise online Camp, Arena, Collection, and Ranking.
